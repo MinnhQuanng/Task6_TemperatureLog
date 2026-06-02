@@ -310,11 +310,14 @@ public class Task6_TemperatureLog {
                     break;
 
                 case 3:
-                    System.out.print("Enter temperature to search: ");
-                    double tempRecursive
-                            = Double.parseDouble(sc.nextLine());
+                    try {
+                        System.out.print("Enter temperature to search: ");
+                        double tempRecursive = Double.parseDouble(sc.nextLine());
 
-                    log.searchRecursive(tempRecursive);
+                        log.searchRecursive(tempRecursive);
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid input! Please enter a valid number.");
+                    }
                     break;
 
                 case 4:
